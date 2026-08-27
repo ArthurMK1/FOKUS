@@ -10,7 +10,7 @@ const startButtonIcone = document.querySelector('.app__card-primary-butto-icon')
 
 
 // CONTADOR
-let tempoDecorrido = 15 //em segundos
+let tempoDecorrido = 1500 //em segundos
 let intervaloId = null
 
 
@@ -97,6 +97,7 @@ const contagemRegressiva = () => {
         zerar()
         return
     }
+    mostrarCronometro();
     tempoDecorrido -= 1
     console.log('Temporizador: ' + tempoDecorrido);
 }
@@ -121,11 +122,11 @@ function zerar(){
     clearInterval(intervaloId)
     intervaloId = null
 }
-const = tempoNaTela = document.querySelector('#timer')
+const tempoNaTela = document.querySelector('#timer');
 
 function mostrarCronometro(){
     const tempo = new Date(tempoDecorrido * 1000)
-    const tempoFormat = tempo.toLocaleTimeString('pt-BR', (minute:'2-digit', second: '2-digit'))
+    const tempoFormat = tempo.toLocaleTimeString('pt-BR', {minute:'2-digit', second: '2-digit'})
     tempoNaTela.innerHTML = `${tempoFormat}`
 }
 
